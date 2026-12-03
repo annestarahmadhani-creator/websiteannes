@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - SMKS PGRI 2 GENENG</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-light">
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm px-4">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-dark d-flex align-items-center" href="#">
+                <i class="fa-solid fa-graduation-cap me-2 text-primary"></i> SMK PGRI 2 GENENG (PANEL ADMIN)
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="index.html" target="_blank" class="text-decoration-none text-primary me-4">Lihat Website</a>
+                <a href="login.html" class="btn btn-danger btn-sm px-3" id="btnLogout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="card shadow-sm border-0 p-4">
+            <h2 class="fw-bold mb-1">Kelola Konten Website</h2>
+            <p class="text-muted mb-4">Pilih menu tab di bawah untuk memperbarui profil, katalog, jurusan, shopee, atau jadwal storing.</p>
+
+            <!-- Nav Tabs -->
+            <ul class="nav nav-pills mb-4 gap-2" id="adminTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-semibold px-4" id="profil-tab" data-bs-toggle="pill" data-bs-target="#profil" type="button" role="tab">Profil</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold px-4 bg-light text-dark" id="katalog-tab" data-bs-toggle="pill" data-bs-target="#katalog" type="button" role="tab">Katalog</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold px-4 bg-light text-dark" id="jurusan-tab" data-bs-toggle="pill" data-bs-target="#jurusan" type="button" role="tab">Jurusan</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold px-4 bg-light text-dark" id="shopee-tab" data-bs-toggle="pill" data-bs-target="#shopee" type="button" role="tab">Shopee Grida</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold px-4 bg-light text-dark" id="jadwal-tab" data-bs-toggle="pill" data-bs-target="#jadwal" type="button" role="tab">Jadwal Storing</button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="adminTabContent">
+                <!-- Tab Profil -->
+                <div class="tab-pane fade show active" id="profil" role="tabpanel">
+                    <h4 class="fw-bold mb-3">Edit Profil Sekolah</h4>
+                    <form id="formProfil">
+                        <div class="mb-3">
+                            <label for="judulSambutan" class="form-label fw-semibold text-secondary">Judul / Sambutan Utama</label>
+                            <input type="text" class="form-control" id="judulSambutan" value="Selamat Datang di SMKS PGRI 2 GENENG">
+                        </div>
+                        <div class="mb-3">
+                            <label for="deskripsiSingkat" class="form-label fw-semibold text-secondary">Deskripsi Singkat</label>
+                            <textarea class="form-control" id="deskripsiSingkat" rows="5">Pusat pendidikan kejuruan berkualitas tinggi di Ngawi, Menyiapkan generasi unggul, terampil, berakhlak mulia, dan siap bersaing di dunia industri kreatif maupun kerja.</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4">Simpan Profil</button>
+                        <button type="button" class="btn btn-outline-secondary px-3 ms-2" id="btnResetProfil">Kembalikan Bawaan</button>
+                    </form>
+                </div>
+
+                <!-- Tab Katalog -->
+                <div class="tab-pane fade" id="katalog" role="tabpanel">
+                    <h4 class="fw-bold mb-3">Kelola Katalog</h4>
+                    <form id="formKatalog">
+                        <div class="mb-3">
+                            <label for="namaKatalog" class="form-label fw-semibold text-secondary">Nama Produk / Katalog</label>
+                            <input type="text" class="form-control" id="namaKatalog" placeholder="Masukkan nama produk...">
+                        </div>
+                        <div class="mb-3">
+                            <label for="gambarKatalog" class="form-label fw-semibold text-secondary">Upload Gambar Katalog</label>
+                            <input type="file" class="form-control" id="gambarKatalog">
+                        </div>
+                        <div class="mb-3">
+                            <label for="descKatalog" class="form-label fw-semibold text-secondary">Keterangan Katalog</label>
+                            <textarea class="form-control" id="descKatalog" rows="4" placeholder="Deskripsi produk..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4">Simpan Katalog</button>
+                    </form>
+                </div>
+
+                <!-- Tab Jurusan -->
+                <div class="tab-pane fade" id="jurusan" role="tabpanel">
+                    <h4 class="fw-bold mb-3">Kelola Jurusan</h4>
+                    <form id="formJurusan">
+                        <div class="mb-3">
+                            <label for="pilihNomorJurusan" class="form-label fw-semibold text-secondary">Pilih Kartu Jurusan yang Ingin Diedit</label>
+                            <select class="form-select" id="pilihNomorJurusan">
+                                <option value="1">Jurusan 1 - Teknik Alat Berat</option>
+                                <option value="2">Jurusan 2 - Teknik Pemesinan</option>
+                                <option value="3">Jurusan 3 - Teknik Komputer Jaringan</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="namaJurusan" class="form-label fw-semibold text-secondary">Nama Program Keahlian</label>
+                            <input type="text" class="form-control" id="namaJurusan" placeholder="Contoh: Teknik Komputer dan Jaringan">
+                        </div>
+                        <div class="mb-3">
+                            <label for="descJurusan" class="form-label fw-semibold text-secondary">Deskripsi Jurusan</label>
+                            <textarea class="form-control" id="descJurusan" rows="4" placeholder="Penjelasan singkat jurusan..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4">Simpan Jurusan</button>
+                        <button type="button" class="btn btn-outline-secondary px-3 ms-2" id="btnResetJurusan">Kembalikan Bawaan</button>
+                    </form>
+                </div>
+
+                <!-- Tab Shopee Grida -->
+                <div class="tab-pane fade" id="shopee" role="tabpanel">
+                    <h4 class="fw-bold mb-3">Kelola Shopee Grida</h4>
+                    <form id="formShopee">
+                        <div class="mb-3">
+                            <label for="pilihProdukShopee" class="form-label fw-semibold text-secondary">Pilih Kartu Produk</label>
+                            <select class="form-select" id="pilihProdukShopee">
+                                <option value="1">Produk 1 - Troli KUP 200KG</option>
+                                <option value="2">Produk 2 - Kompor Biomassa</option>
+                                <option value="3">Produk 3 - Bakaran Sate</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="namaProdukShopee" class="form-label fw-semibold text-secondary">Nama Produk</label>
+                            <input type="text" class="form-control" id="namaProdukShopee" placeholder="Masukkan nama produk...">
+                        </div>
+                        <div class="mb-3">
+                            <label for="hargaProdukShopee" class="form-label fw-semibold text-secondary">Harga Produk</label>
+                            <input type="text" class="form-control" id="hargaProdukShopee" placeholder="Contoh: Rp 400.000">
+                        </div>
+                        <div class="mb-3">
+                            <label for="descProdukShopee" class="form-label fw-semibold text-secondary">Deskripsi Produk</label>
+                            <textarea class="form-control" id="descProdukShopee" rows="4" placeholder="Deskripsi produk..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="linkShopee" class="form-label fw-semibold text-secondary">Link Toko / Produk Shopee</label>
+                            <input type="url" class="form-control" id="linkShopee" placeholder="https://shopee.co.id/...">
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4">Simpan Shopee</button>
+                        <button type="button" class="btn btn-outline-secondary px-3 ms-2" id="btnResetShopee">Kembalikan Bawaan</button>
+                    </form>
+                </div>
+
+                <!-- Tab Jadwal Storing -->
+                <div class="tab-pane fade" id="jadwal" role="tabpanel">
+                    <h4 class="fw-bold mb-3">Kelola Jadwal Storing</h4>
+                    <form id="formJadwal">
+                        <div class="mb-3">
+                            <label for="aksiJadwal" class="form-label fw-semibold text-secondary">Mode Pengaturan</label>
+                            <select class="form-select" id="aksiJadwal">
+                                <option value="tambah">Tambah Baris Jadwal Baru</option>
+                                <option value="edit1">Edit Baris 1</option>
+                                <option value="edit2">Edit Baris 2</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tanggalJadwal" class="form-label fw-semibold text-secondary">Hari / Tanggal</label>
+                            <input type="text" class="form-control" id="tanggalJadwal" placeholder="Contoh: Senin, 7 Desember 2026">
+                        </div>
+                        <div class="mb-3">
+                            <label for="jamJadwal" class="form-label fw-semibold text-secondary">Jam</label>
+                            <input type="text" class="form-control" id="jamJadwal" placeholder="Contoh: 08:00 - 15:00">
+                        </div>
+                        <div class="mb-3">
+                            <label for="kegiatanJadwal" class="form-label fw-semibold text-secondary">Kegiatan / Kelas</label>
+                            <input type="text" class="form-control" id="kegiatanJadwal" placeholder="Contoh: Kunjungan Industri (Kelas 11 TKJ)">
+                        </div>
+                        <div class="mb-3">
+                            <label for="lokasiJadwal" class="form-label fw-semibold text-secondary">Lokasi / Industri</label>
+                            <input type="text" class="form-control" id="lokasiJadwal" placeholder="Contoh: Solo Technopark">
+                        </div>
+                        <div class="mb-3">
+                            <label for="statusJadwal" class="form-label fw-semibold text-secondary">Status</label>
+                            <select class="form-select" id="statusJadwal">
+                                <option value="Berlangsung">Berlangsung</option>
+                                <option value="Selesai">Selesai</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4">Simpan Jadwal</button>
+                        <button type="button" class="btn btn-outline-secondary px-3 ms-2" id="btnResetJadwal">Kembalikan Bawaan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // === 1. BAGIAN PROFIL ===
+        const DEFAULT_JUDUL = "Selamat Datang di SMKS PGRI 2 GENENG";
+        const DEFAULT_DESC = "Pusat pendidikan kejuruan berkualitas tinggi di Ngawi, Menyiapkan generasi unggul, terampil, berakhlak mulia, dan siap bersaing di dunia industri kreatif maupun kerja.";
+
+        const inputJudul = document.getElementById("judulSambutan");
+        const inputDeskripsi = document.getElementById("deskripsiSingkat");
+        const formProfil = document.getElementById("formProfil");
+        const btnResetProfil = document.getElementById("btnResetProfil");
+        const kanalProfil = ("BroadcastChannel" in window) ? new BroadcastChannel("kanal_profil_sekolah") : null;
+
+        function muatProfilKeForm() {
+            inputJudul.value = localStorage.getItem("sekolah_judul") ?? DEFAULT_JUDUL;
+            inputDeskripsi.value = localStorage.getItem("sekolah_deskripsi") ?? DEFAULT_DESC;
+        }
+
+        formProfil.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const judulBaru = inputJudul.value.trim() || DEFAULT_JUDUL;
+            const descBaru = inputDeskripsi.value.trim() || DEFAULT_DESC;
+            localStorage.setItem("sekolah_judul", judulBaru);
+            localStorage.setItem("sekolah_deskripsi", descBaru);
+            if (kanalProfil) kanalProfil.postMessage({ judul: judulBaru, deskripsi: descBaru });
+            alert("Profil sekolah berhasil disimpan!");
+        });
+
+        btnResetProfil.addEventListener("click", function () {
+            localStorage.removeItem("sekolah_judul");
+            localStorage.removeItem("sekolah_deskripsi");
+            muatProfilKeForm();
+            if (kanalProfil) kanalProfil.postMessage({ judul: DEFAULT_JUDUL, deskripsi: DEFAULT_DESC });
+            alert("Profil dikembalikan ke bawaan.");
+        });
+
+        muatProfilKeForm();
+
+        // === 2. BAGIAN JURUSAN ===
+        const DEFAULT_JURUSAN = {
+            "1": {
+                nama: "Teknik Alat Berat",
+                deskripsi: "Sekolah Binaan PT United Tractors: Merupakan satu-satunya sekolah binaan PT United Tractors di wilayah tersebut yang berfokus pada bidang Teknik Alat Berat."
+            },
+            "2": {
+                nama: "Teknik Pemesinan",
+                deskripsi: "Jurusan Teknik Pemesinan di SMKS PGRI 2 Geneng (Ngawi, Jawa Timur) adalah program keahlian yang fokus membekali siswa dengan keterampilan di bidang pengoperasian, perawatan, dan pembuatan komponen mesin."
+            },
+            "3": {
+                nama: "Teknik Komputer Jaringan",
+                deskripsi: "TKJ (Teknik Komputer dan Jaringan) adalah salah satu jurusan di Sekolah Menengah Kejuruan (SMK) yang mempelajari tentang cara merakit komputer, menginstal sistem operasi, serta membangun dan mengelola jaringan komputer.."
+            }
+        };
+
+        const formJurusan = document.getElementById("formJurusan");
+        const pilihNomorJurusan = document.getElementById("pilihNomorJurusan");
+        const namaJurusan = document.getElementById("namaJurusan");
+        const descJurusan = document.getElementById("descJurusan");
+        const btnResetJurusan = document.getElementById("btnResetJurusan");
+        const kanalJurusan = ("BroadcastChannel" in window) ? new BroadcastChannel("kanal_jurusan_sekolah") : null;
+
+        function ambilDataJurusan() {
+            try {
+                const tersimpan = JSON.parse(localStorage.getItem("data_jurusan_sekolah") || "{}");
+                return {
+                    "1": { ...DEFAULT_JURUSAN["1"], ...(tersimpan["1"] || {}) },
+                    "2": { ...DEFAULT_JURUSAN["2"], ...(tersimpan["2"] || {}) },
+                    "3": { ...DEFAULT_JURUSAN["3"], ...(tersimpan["3"] || {}) }
+                };
+            } catch (err) {
+                return JSON.parse(JSON.stringify(DEFAULT_JURUSAN));
+            }
+        }
+
+        function isiFormJurusan(nomor) {
+            const data = ambilDataJurusan()[nomor] || DEFAULT_JURUSAN["1"];
+            namaJurusan.value = data.nama;
+            descJurusan.value = data.deskripsi;
+        }
+
+        pilihNomorJurusan.addEventListener("change", function () {
+            isiFormJurusan(this.value);
+        });
+
+        formJurusan.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nomor = pilihNomorJurusan.value;
+            const semuaData = ambilDataJurusan();
+            semuaData[nomor] = {
+                nama: namaJurusan.value.trim() || DEFAULT_JURUSAN[nomor].nama,
+                deskripsi: descJurusan.value.trim() || DEFAULT_JURUSAN[nomor].deskripsi
+            };
+            localStorage.setItem("data_jurusan_sekolah", JSON.stringify(semuaData));
+            if (kanalJurusan) kanalJurusan.postMessage(semuaData);
+            alert("Data jurusan berhasil disimpan!");
+        });
+
+        btnResetJurusan.addEventListener("click", function () {
+            localStorage.removeItem("data_jurusan_sekolah");
+            isiFormJurusan(pilihNomorJurusan.value);
+            if (kanalJurusan) kanalJurusan.postMessage(DEFAULT_JURUSAN);
+            alert("Data jurusan dikembalikan ke bawaan.");
+        });
+
+        isiFormJurusan(pilihNomorJurusan.value);
+
+        // === 3. BAGIAN SHOPEE GRIDA ===
+        const DEFAULT_SHOPEE = {
+            "1": {
+                name: "TROLI KUP 200KG/TROLI BARANG/TROLI PERKANTORAN/TROLI ATK",
+                price: "Rp 400.000",
+                desc: "TROLI KUP 200KG\n\nbahan:\nhandle pipa diameter 21mm, SCH40, plat SS400 3mm.\nalas troli plat bordes 3mm, rangka alas holo 20x20, tebal 1,2 mm\nroda karet 4 inch depan belok, belakang diam.",
+                link: "https://shopee.co.id/TROLI-KUP-200KG-TROLI-BARANG-TROLI-PERKANTORAN-TROLI-ATK-i.299495486.42722727209?extraParams=%7B%22display_model_id%22%3A286846006906%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztq-mfdau0ebym8c94"
+            },
+            "2": {
+                name: "Kompor Biomassa Ramah Lingkungan Diameter 20cm/28cm",
+                price: "Rp 250.000 - Rp300.000",
+                desc: "kompor berbahan bakar wood kayu/pellet kayu dan briket batok kelapa atau arang kayu yang ramah lingkungan.",
+                link: "https://shopee.co.id/Kompor-Biomassa-Ramah-Lingkungan-Diameter-20cm-28cm-i.299495486.40222952929?extraParams=%7B%22display_model_id%22%3A276865557112%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-82251-mhsvb18h8zr47b"
+            },
+            "3": {
+                name: "BAKARAN SATE/SOSIS/JAGUNG MURAH",
+                price: "Rp 20.000",
+                desc: "BAKARAN SATE ANTI KARAT\n\nGunakan Bakaran/Pemanggang Sate Besi Super Kotak Anti Karat.",
+                link: "https://shopee.co.id/BAKARAN-SATE-SOSIS-JAGUNG-MURAH-i.299495486.25482598359?extraParams=%7B%22display_model_id%22%3A241073334231%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81zte-mfb7dtlromq7f0"
+            }
+        };
+
+        const formShopee = document.getElementById("formShopee");
+        const pilihProdukShopee = document.getElementById("pilihProdukShopee");
+        const namaProdukShopee = document.getElementById("namaProdukShopee");
+        const hargaProdukShopee = document.getElementById("hargaProdukShopee");
+        const descProdukShopee = document.getElementById("descProdukShopee");
+        const linkShopee = document.getElementById("linkShopee");
+        const btnResetShopee = document.getElementById("btnResetShopee");
+        const kanalShopee = ("BroadcastChannel" in window) ? new BroadcastChannel("kanal_shopee_sekolah") : null;
+
+        function isiFormShopee(no) {
+            const def = DEFAULT_SHOPEE[no] || DEFAULT_SHOPEE["1"];
+            namaProdukShopee.value = localStorage.getItem(`p${no}_name`) ?? def.name;
+            hargaProdukShopee.value = localStorage.getItem(`p${no}_price`) ?? def.price;
+            descProdukShopee.value = localStorage.getItem(`p${no}_desc`) ?? def.desc;
+            linkShopee.value = localStorage.getItem(`p${no}_link`) ?? def.link;
+        }
+
+        pilihProdukShopee.addEventListener("change", function () {
+            isiFormShopee(this.value);
+        });
+
+        formShopee.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const no = pilihProdukShopee.value;
+            const def = DEFAULT_SHOPEE[no] || DEFAULT_SHOPEE["1"];
+            localStorage.setItem(`p${no}_name`, namaProdukShopee.value.trim() || def.name);
+            localStorage.setItem(`p${no}_price`, hargaProdukShopee.value.trim() || def.price);
+            localStorage.setItem(`p${no}_desc`, descProdukShopee.value.trim() || def.desc);
+            localStorage.setItem(`p${no}_link`, linkShopee.value.trim() || def.link);
+            if (kanalShopee) kanalShopee.postMessage({ updatedAt: Date.now() });
+            alert(`Data Produk ${no} Shopee Grida berhasil disimpan!`);
+        });
+
+        btnResetShopee.addEventListener("click", function () {
+            ["1", "2", "3"].forEach(function (no) {
+                localStorage.removeItem(`p${no}_name`);
+                localStorage.removeItem(`p${no}_price`);
+                localStorage.removeItem(`p${no}_desc`);
+                localStorage.removeItem(`p${no}_link`);
+            });
+            isiFormShopee(pilihProdukShopee.value);
+            if (kanalShopee) kanalShopee.postMessage({ reset: true });
+            alert("Semua produk Shopee dikembalikan ke bawaan.");
+        });
+
+        isiFormShopee(pilihProdukShopee.value);
+
+        // === 4. BAGIAN JADWAL STORING ===
+        const DEFAULT_JADWAL_ROWS = [
+            {
+                tanggal: "Jum'at, 12 September 2025",
+                jam: "16:00 - selesai",
+                kegiatan: "Kunjungan Industri (Kelas 11 & 12 TKJ)",
+                lokasi: "Solo Technopark",
+                status: "Berlangsung"
+            },
+            {
+                tanggal: "Selasa-Rabu, 8-9 September 2026",
+                jam: "08:30 - 16:00",
+                kegiatan: "Sertifikasi Kompetensi Murid LSP P3 Teknologi Digital Pusdiklat Pal Indonesia",
+                lokasi: "SMKS PGRI 2 GENENG",
+                status: "Selesai"
+            }
+        ];
+
+        const formJadwal = document.getElementById("formJadwal");
+        const aksiJadwal = document.getElementById("aksiJadwal");
+        const tanggalJadwal = document.getElementById("tanggalJadwal");
+        const jamJadwal = document.getElementById("jamJadwal");
+        const kegiatanJadwal = document.getElementById("kegiatanJadwal");
+        const lokasiJadwal = document.getElementById("lokasiJadwal");
+        const statusJadwal = document.getElementById("statusJadwal");
+        const btnResetJadwal = document.getElementById("btnResetJadwal");
+        const kanalJadwal = ("BroadcastChannel" in window) ? new BroadcastChannel("kanal_jadwal_sekolah") : null;
+
+        function buatHtmlBarisJadwal(rows) {
+            return rows.map(function (item) {
+                const gayaStatus = item.status === "Selesai"
+                    ? ' style="background:#fff3cd; color:#664d03;"'
+                    : "";
+                return `<tr>
+                    <td>${item.tanggal}</td>
+                    <td>${item.jam}</td>
+                    <td>${item.kegiatan}</td>
+                    <td>${item.lokasi}</td>
+                    <td><span class="badge-status"${gayaStatus}>${item.status}</span></td>
+                </tr>`;
+            }).join("");
+        }
+
+        function ambilListJadwal() {
+            try {
+                const tersimpan = JSON.parse(localStorage.getItem("list_jadwal_storing") || "null");
+                if (Array.isArray(tersimpan) && tersimpan.length > 0) return tersimpan;
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_JADWAL_ROWS));
+        }
+
+        function isiFormJadwal() {
+            const mode = aksiJadwal.value;
+            const list = ambilListJadwal();
+            if (mode === "edit1" && list[0]) {
+                tanggalJadwal.value = list[0].tanggal;
+                jamJadwal.value = list[0].jam;
+                kegiatanJadwal.value = list[0].kegiatan;
+                lokasiJadwal.value = list[0].lokasi;
+                statusJadwal.value = list[0].status;
+            } else if (mode === "edit2" && list[1]) {
+                tanggalJadwal.value = list[1].tanggal;
+                jamJadwal.value = list[1].jam;
+                kegiatanJadwal.value = list[1].kegiatan;
+                lokasiJadwal.value = list[1].lokasi;
+                statusJadwal.value = list[1].status;
+            } else {
+                tanggalJadwal.value = "";
+                jamJadwal.value = "";
+                kegiatanJadwal.value = "";
+                lokasiJadwal.value = "";
+                statusJadwal.value = "Berlangsung";
+            }
+        }
+
+        aksiJadwal.addEventListener("change", isiFormJadwal);
+
+        formJadwal.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const tgl = tanggalJadwal.value.trim();
+            const jam = jamJadwal.value.trim();
+            const keg = kegiatanJadwal.value.trim();
+            const lok = lokasiJadwal.value.trim();
+            const sts = statusJadwal.value;
+
+            if (!tgl || !jam || !keg || !lok) {
+                alert("Lengkapi semua kolom jadwal terlebih dahulu.");
+                return;
+            }
+
+            const list = ambilListJadwal();
+            const barisBaru = { tanggal: tgl, jam: jam, kegiatan: keg, lokasi: lok, status: sts };
+
+            if (aksiJadwal.value === "edit1") {
+                list[0] = barisBaru;
+            } else if (aksiJadwal.value === "edit2") {
+                list[1] = barisBaru;
+            } else {
+                list.push(barisBaru);
+            }
+
+            const htmlTabel = buatHtmlBarisJadwal(list);
+            localStorage.setItem("list_jadwal_storing", JSON.stringify(list));
+            localStorage.setItem("storing_data", htmlTabel);
+
+            if (kanalJadwal) kanalJadwal.postMessage({ html: htmlTabel });
+
+            alert("Jadwal storing berhasil disimpan!");
+            if (aksiJadwal.value === "tambah") isiFormJadwal();
+        });
+
+        btnResetJadwal.addEventListener("click", function () {
+            localStorage.removeItem("list_jadwal_storing");
+            localStorage.removeItem("storing_data");
+            const htmlBawaan = buatHtmlBarisJadwal(DEFAULT_JADWAL_ROWS);
+            isiFormJadwal();
+            if (kanalJadwal) kanalJadwal.postMessage({ html: htmlBawaan });
+            alert("Jadwal storing dikembalikan ke bawaan.");
+        });
+
+        isiFormJadwal();
+    </script>
+</body>
+</html>

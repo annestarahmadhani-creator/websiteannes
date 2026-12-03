@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknik Grida - SMKS PGRI 2 GENENG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #0d6efd; --danger: #dc3545; --dark: #212529; --light: #f8f9fa; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--light); color: var(--dark); }
+        header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; gap: 15px; }
+        .logo { font-size: 1.2rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .btn-admin { background-color: var(--primary); color: white !important; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; }
+
+        .container { max-width: 1200px; margin: 3rem auto; padding: 0 20px; }
+        .section-header { text-align: center; margin-bottom: 2rem; }
+        .section-header h1 { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .section-header p { color: #666; font-size: 0.95rem; }
+
+        .form-tambah { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .form-tambah input, .form-tambah textarea { width: 100%; padding: 10px 12px; border: 1px solid #ced4da; border-radius: 6px; font-size: 0.9rem; }
+        .form-tambah textarea { grid-column: 1 / -1; min-height: 75px; resize: vertical; }
+        .form-actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-primary { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-secondary { background: #6c757d; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+
+        .grid-jurusan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .card-jurusan { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+        .card-jurusan img { width: 100%; height: 210px; object-fit: cover; display: block; }
+        .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+        .card-body h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--dark); }
+        .card-body p { font-size: 0.9rem; color: #555; line-height: 1.6; margin-bottom: 16px; flex: 1; }
+        .btn-hapus { align-self: flex-start; background: var(--danger); color: #fff; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+        .btn-hapus:hover { opacity: 0.9; }
+
+        @media (max-width: 900px) {
+            .grid-jurusan, .form-tambah { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><i class="fa-solid fa-graduation-cap"></i> SMKS PGRI 2 GENENG</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="teknik.html" class="active">Teknik Grida</a></li>
+                <li><a href="shoppe.html">Shopee Grida</a></li>
+                <li><a href="storing.html">Jadwal Storing</a></li>
+                <li><a href="admin.html" class="btn-admin">Panel Admin</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section-header">
+            <h1>Keunggulan &amp; Program Keahlian</h1>
+            <p id="subjudul-jurusan">Kompetensi Keahlian: Meliputi bidang Teknik Alat Berat, Teknik Pemesinan, Teknik Kendaraan Ringan &amp; Teknik Komputer Jaringan</p>
+        </div>
+
+        <form id="form-jurusan" class="form-tambah">
+            <input type="text" id="input-nama" placeholder="Nama Jurusan (mis. Teknik Kendaraan Ringan)" required>
+            <input type="text" id="input-gambar" placeholder="URL / path gambar (mis. img/tkr.jpg)" required>
+            <input type="text" id="input-id" placeholder="ID unik (opsional, otomatis jika kosong)">
+            <textarea id="input-deskripsi" placeholder="Deskripsi program keahlian..." required></textarea>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary"><i class="fa-solid fa-plus"></i> Tambah Jurusan</button>
+                <button type="button" id="btn-reset" class="btn-secondary"><i class="fa-solid fa-rotate-left"></i> Reset ke Default</button>
+            </div>
+        </form>
+
+        <div id="grid-jurusan" class="grid-jurusan"></div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "data_jurusan_sekolah";
+        const FALLBACK_IMG = "https://via.placeholder.com/600x400?text=Program+Keahlian";
+
+        const DEFAULT_LIST = [
+            {
+                id: "1",
+                nama: "Teknik Alat Berat",
+                gambar: "https://s3.ap-southeast-1.amazonaws.com/maukuliah/major/1702537896-7lVjNQ2jX4.jpg",
+                deskripsi: "Sekolah Binaan PT United Tractors: Merupakan satu-satunya sekolah binaan PT United Tractors di wilayah tersebut yang berfokus pada bidang Teknik Alat Berat."
+            },
+            {
+                id: "2",
+                nama: "Teknik Pemesinan",
+                gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvyI3hkrVfvyrbSBxvV6sm5ljGatwhFuSVpTuK4290yj1tGmh79DripkZ8&s=10",
+                deskripsi: "Jurusan Teknik Pemesinan di SMKS PGRI 2 Geneng (Ngawi, Jawa Timur) adalah program keahlian yang fokus membekali siswa dengan keterampilan di bidang pengoperasian, perawatan, dan pembuatan komponen mesin."
+            },
+            {
+                id: "3",
+                nama: "Teknik Komputer Jaringan",
+                gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiP5pi5QbFiiLQEFpOR1cl4reM4jyGY_oTdOZhSXPZnA&s=10",
+                deskripsi: "TKJ (Teknik Komputer dan Jaringan) adalah salah satu jurusan di Sekolah Menengah Kejuruan (SMK) yang mempelajari tentang cara merakit komputer, menginstal sistem operasi, serta membangun dan mengelola jaringan komputer.."
+            }
+        ];
+
+        const kanalJurusan = ("BroadcastChannel" in window) ? new BroadcastChannel("kanal_jurusan_sekolah") : null;
+
+        function normalisasiData(raw) {
+            if (!raw) return DEFAULT_LIST.map(item => ({ ...item }));
+
+            // Jika format lama berupa objek {"1": {nama, deskripsi}, ...}
+            if (!Array.isArray(raw) && typeof raw === "object") {
+                const keys = Object.keys(raw);
+                if (keys.length === 0) return DEFAULT_LIST.map(item => ({ ...item }));
+
+                return keys.map(k => {
+                    const base = DEFAULT_LIST.find(d => d.id === String(k)) || {
+                        id: String(k),
+                        nama: "Jurusan Baru",
+                        gambar: FALLBACK_IMG,
+                        deskripsi: ""
+                    };
+                    return { ...base, ...(raw[k] || {}), id: String(k) };
+                });
+            }
+
+            if (Array.isArray(raw)) {
+                return raw.map((item, idx) => ({
+                    id: String(item.id || idx + 1),
+                    nama: item.nama || "Jurusan",
+                    gambar: item.gambar || FALLBACK_IMG,
+                    deskripsi: item.deskripsi || ""
+                }));
+            }
+
+            return DEFAULT_LIST.map(item => ({ ...item }));
+        }
+
+        function ambilData() {
+            try {
+                const tersimpan = localStorage.getItem(STORAGE_KEY);
+                if (tersimpan === null) {
+                    const awal = DEFAULT_LIST.map(item => ({ ...item }));
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(awal));
+                    return awal;
+                }
+                return normalisasiData(JSON.parse(tersimpan));
+            } catch (e) {
+                return DEFAULT_LIST.map(item => ({ ...item }));
+            }
+        }
+
+        function simpanDanSiarkan(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            if (kanalJurusan) {
+                kanalJurusan.postMessage(list);
+            }
+            renderJurusan(list);
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderJurusan(listOverride) {
+            const list = listOverride ? normalisasiData(listOverride) : ambilData();
+            const grid = document.getElementById("grid-jurusan");
+            const subjudul = document.getElementById("subjudul-jurusan");
+
+            if (subjudul && list.length > 0) {
+                subjudul.textContent = "Kompetensi Keahlian: Meliputi bidang " + list.map(j => j.nama).join(", ");
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = "<p>Belum ada data jurusan. Silakan tambahkan melalui form di atas.</p>";
+                return;
+            }
+
+            grid.innerHTML = list.map((item) => `
+                <div class="card-jurusan" data-jurusan="${escapeHTML(item.id)}">
+                    <img src="${escapeHTML(item.gambar)}" alt="${escapeHTML(item.nama)}" onerror="this.src='${FALLBACK_IMG}'">
+                    <div class="card-body">
+                        <h3>${escapeHTML(item.nama)}</h3>
+                        <p>${escapeHTML(item.deskripsi)}</p>
+                        <button type="button" class="btn-hapus" data-id="${escapeHTML(item.id)}">
+                            <i class="fa-solid fa-trash"></i> Hapus
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        document.getElementById("form-jurusan").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nama = document.getElementById("input-nama").value.trim();
+            const gambar = document.getElementById("input-gambar").value.trim();
+            const deskripsi = document.getElementById("input-deskripsi").value.trim();
+            let id = document.getElementById("input-id").value.trim();
+
+            if (!nama || !gambar || !deskripsi) return;
+
+            const list = ambilData();
+            if (!id) {
+                const maxNum = list.reduce((max, item) => {
+                    const n = parseInt(item.id, 10);
+                    return Number.isNaN(n) ? max : Math.max(max, n);
+                }, 0);
+                id = String(maxNum + 1);
+            }
+
+            list.push({ id, nama, gambar, deskripsi });
+            simpanDanSiarkan(list);
+            this.reset();
+        });
+
+        document.getElementById("grid-jurusan").addEventListener("click", function (e) {
+            const btn = e.target.closest(".btn-hapus");
+            if (!btn) return;
+
+            const idTarget = btn.getAttribute("data-id");
+            const list = ambilData().filter(item => String(item.id) !== String(idTarget));
+            simpanDanSiarkan(list);
+        });
+
+        document.getElementById("btn-reset").addEventListener("click", function () {
+            const awal = DEFAULT_LIST.map(item => ({ ...item }));
+            simpanDanSiarkan(awal);
+        });
+
+        renderJurusan();
+
+        if (kanalJurusan) {
+            kanalJurusan.addEventListener("message", function (event) {
+                renderJurusan(event.data);
+            });
+        }
+
+        window.addEventListener("storage", function (event) {
+            if (event.key === STORAGE_KEY) {
+                renderJurusan();
+            }
+        });
+    </script>
+</body>
+</html>

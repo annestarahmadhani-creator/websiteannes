@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopee Grida - SMKS PGRI 2 GENENG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #0d6efd; --dark: #212529; --light: #f8f9fa; --shopee: #ee4d2d; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--light); color: var(--dark); }
+        header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; max-width: 1200px; margin: 0 auto; }
+        .logo { font-size: 1.2rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; }
+        .nav-links a.active { color: var(--primary); }
+        .btn-login { background-color: var(--primary); color: white !important; padding: 6px 16px; border-radius: 20px; }
+
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 20px; text-align: center; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; text-align: left; }
+        .product-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eee; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; }
+        .p-body { padding: 1.2rem; }
+        .p-body h4 { font-size: 1.05rem; margin-bottom: 5px; color: var(--dark); }
+        .price { color: var(--shopee); font-weight: bold; font-size: 1.1rem; margin-bottom: 10px; display: block; }
+        .p-body p { font-size: 0.82rem; color: #555; line-height: 1.5; white-space: pre-line; }
+
+        .btn-shopee-link {
+            background-color: var(--shopee);
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 0 0 8px 8px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        .btn-shopee-link:hover {
+            background-color: #d73d20;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo"><i class="fa-solid fa-graduation-cap"></i> SMKS PGRI 2 GENENG</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="teknik.html">Teknik Grida</a></li>
+                <li><a href="shoppe.html" class="active">Shopee Grida</a></li>
+                <li><a href="storing.html">Jadwal Storing</a></li>
+                <li><a href="login.html" class="btn-login" id="navLoginBtn"><i class="fa-solid fa-lock"></i> Login</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 style="color:var(--primary); font-size: 2rem; margin-bottom: 0.5rem;">
+            <i class="fa-solid fa-bag-shopping" style="color:var(--shopee)"></i> Shopee Grida
+        </h2>
+        <p style="color: #666; margin-bottom: 2rem;">Katalog produk kreatif hasil karya siswa-siswi Teknik Grida SMK PGRI 2 Geneng.</p>
+
+        <div class="grid-3">
+            <!-- Produk 1 -->
+            <div class="product-card">
+                <div>
+                    <img src="data:image/webp;base64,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" alt="Notebook">
+                    <div class="p-body">
+                        <h4 id="prod1_name">TROLI KUP 200KG/TROLI BARANG/TROLI PERKANTORAN/TROLI ATK</h4>
+                        <span class="price" id="prod1_price">Rp 400.000</span>
+                        <p id="prod1_desc">TROLI KUP 200KG
+
+bahan:
+handle pipa diameter 21mm, SCH40, plat SS400 3mm.
+alas troli plat bordes 3mm, rangka alas holo 20x20, tebal 1,2 mm
+roda karet 4 inch depan belok, belakang diam.
+pegangan dapat dilipat sehingga memudahkan penyimpanan.
+cocok digunakan untuk perkantoran,pergudangan dll.
+
+bahan kuat, kekuatan 200kg, pengelasan rapi dan pakcing aman.
+berat terkena volume 20kg</p>
+                    </div>
+                </div>
+                <a id="prod1_link" href="https://shopee.co.id/TROLI-KUP-200KG-TROLI-BARANG-TROLI-PERKANTORAN-TROLI-ATK-i.299495486.42722727209?extraParams=%7B%22display_model_id%22%3A286846006906%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztq-mfdau0ebym8c94" target="_blank" class="btn-shopee-link">
+                    <i class="fa-solid fa-cart-shopping"></i> Beli di Shopee
+                </a>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="product-card">
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStf2eo4AKtjsiOn1UGhEaQMizVIybwATOtHvUP88gNmw&s=10" alt="Kaos">
+                    <div class="p-body">
+                        <h4 id="prod2_name">Kompor Biomassa Ramah Lingkungan Diameter 20cm/28cm</h4>
+                        <span class="price" id="prod2_price">Rp 250.000 - Rp300.000</span>
+                        <p id="prod2_desc">kompor berbahan bakar wood kayu/pellet kayu dan briket batok kelapa atau arang kayu yang ramah lingkungan.
+
+ukuran
+diameter tungku : 20cm
+tinggi kompor : 30cm
+lebar kompor : 26cm
+besi siku kompor : 3cm
+tebal besi siku : 2mm
+tebal plat kompor : 2mm
+kapasitas beban :5-10kg
+ukuran blower:6,5cm persegi
+
+ukuran:
+diameter tungku:28cm
+tinggi kompor:30cm
+lebar kompor:28cm
+besi siku kompor:4cm
+tebal besi siku:3mm
+tebal plat:2mm
+kapasitas beban: 15-20kg
+ukuran blower: 9,5cm persegi
+varian warna: Hitam Doff
+
+DESAIN BISA DIBONGKAR PASANG
+
+kompor ini sangat cocok untuk pedagang kuliner dan home industri kuliner karena tidak mengeluarkan asap,bau dan jelaga.</p>
+                    </div>
+                </div>
+                <a id="prod2_link" href="https://shopee.co.id/Kompor-Biomassa-Ramah-Lingkungan-Diameter-20cm-28cm-i.299495486.40222952929?extraParams=%7B%22display_model_id%22%3A276865557112%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-82251-mhsvb18h8zr47b" target="_blank" class="btn-shopee-link">
+                    <i class="fa-solid fa-cart-shopping"></i> Beli di Shopee
+                </a>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="product-card">
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0-0uZWPZ-Vdb38tDJdsCA3P325sO8XFAh7Ci7ZG6rqg&s=10" alt="Mug">
+                    <div class="p-body">
+                        <h4 id="prod3_name">BAKARAN SATE/SOSIS/JAGUNG MURAH</h4>
+                        <span class="price" id="prod3_price">Rp 20.000</span>
+                        <p id="prod3_desc">BAKARAN SATE ANTI KARAT
+
+Anda menginginkan sate yang matang merata dengan kelezatan yang tiada tanding?
+Gunakan Bakaran/Pemanggang Sate Besi Super Kotak Anti Karat 
+Praktis Dan Mudah di Gunakan
+
+panggangan ini memiliki desain simpel tapi sangat handal untuk membakar berbagai menu bakaran seperti sate,sosis,jagung,ayam bakar dll.
+bahan tidak mudah berkarat,bahan berkualitas,tahan lama dan mudah dibawa kemana saja.
+
+Spesifikasi :
+Ukuran SEDANG
+Panjang 40cm
+Lebar 11cm
+Tinggi 7 cm</p>
+                    </div>
+                </div>
+                <a id="prod3_link" href="https://shopee.co.id/BAKARAN-SATE-SOSIS-JAGUNG-MURAH-i.299495486.25482598359?extraParams=%7B%22display_model_id%22%3A241073334231%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81zte-mfb7dtlromq7f0" target="_blank" class="btn-shopee-link">
+                    <i class="fa-solid fa-cart-shopping"></i> Beli di Shopee
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('isAdminLoggedIn') === 'true') {
+            document.getElementById('navLoginBtn').innerText = 'Panel Admin';
+            document.getElementById('navLoginBtn').href = 'admin.html';
+        }
+
+        function muatDataShopee() {
+            ["1", "2", "3"].forEach(function (no) {
+                const nameVal = localStorage.getItem(`p${no}_name`);
+                const priceVal = localStorage.getItem(`p${no}_price`);
+                const descVal = localStorage.getItem(`p${no}_desc`);
+                const linkVal = localStorage.getItem(`p${no}_link`);
+
+                if (nameVal) document.getElementById(`prod${no}_name`).innerText = nameVal;
+                if (priceVal) document.getElementById(`prod${no}_price`).innerText = priceVal;
+                if (descVal) document.getElementById(`prod${no}_desc`).innerText = descVal;
+                if (linkVal) document.getElementById(`prod${no}_link`).href = linkVal;
+            });
+        }
+
+        muatDataShopee();
+
+        if ("BroadcastChannel" in window) {
+            const kanalShopee = new BroadcastChannel("kanal_shopee_sekolah");
+            kanalShopee.addEventListener("message", function () {
+                muatDataShopee();
+            });
+        }
+
+        window.addEventListener("storage", function (event) {
+            if (event.key && event.key.startsWith("p")) {
+                muatDataShopee();
+            }
+        });
+    </script>
+</body>
+<!-- FITUR TAMBAH & HAPUS PRODUK SHOPPE.HTML (TANPA MENGUBAH KODE LAMA) -->
+<div id="grida-manage-bar" style="max-width:1200px;margin:0 auto 16px auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;">
+  <button type="button" id="gridaBtnKelola" style="padding:8px 14px;border:1px solid #cbd5e1;background:#ffffff;color:#212529;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer;">
+    <i class="fa-solid fa-trash-can"></i> Mode Hapus Produk
+  </button>
+  <button type="button" id="gridaBtnTambah" style="padding:8px 16px;border:none;background:#0d6efd;color:#ffffff;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer;">
+    <i class="fa-solid fa-plus"></i> Tambah Produk
+  </button>
+</div>
+
+<div id="gridaModalTambah" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#ffffff;width:100%;max-width:480px;border-radius:10px;padding:20px;box-shadow:0 15px 35px rgba(0,0,0,0.25);text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3 style="font-size:18px;font-weight:700;color:#212529;">Tambah Produk Baru</h3>
+      <button type="button" id="gridaBtnTutup" style="border:none;background:transparent;font-size:22px;line-height:1;color:#6c757d;cursor:pointer;">&times;</button>
+    </div>
+
+    <form id="gridaFormTambah" style="display:flex;flex-direction:column;gap:12px;">
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Nama Produk *</label>
+        <input type="text" id="gridaInputNama" required placeholder="Contoh: Rak Besi Serbaguna" style="width:100%;padding:9px 12px;border:1px solid #ced4da;border-radius:6px;font-size:14px;">
+      </div>
+
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Harga *</label>
+        <input type="text" id="gridaInputHarga" required placeholder="Contoh: Rp 175.000" style="width:100%;padding:9px 12px;border:1px solid #ced4da;border-radius:6px;font-size:14px;">
+      </div>
+
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Link / Path Gambar Produk *</label>
+        <input type="text" id="gridaInputGambar" required placeholder="Contoh: gambar/rak.jpg atau https://..." style="width:100%;padding:9px 12px;border:1px solid #ced4da;border-radius:6px;font-size:14px;">
+      </div>
+
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Link Shopee (Opsional)</label>
+        <input type="text" id="gridaInputLink" placeholder="https://shopee.co.id/..." style="width:100%;padding:9px 12px;border:1px solid #ced4da;border-radius:6px;font-size:14px;">
+      </div>
+
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Deskripsi Produk</label>
+        <textarea id="gridaInputDesc" rows="3" placeholder="Tulis bahan, ukuran, atau keterangan produk..." style="width:100%;padding:9px 12px;border:1px solid #ced4da;border-radius:6px;font-size:14px;resize:vertical;"></textarea>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button type="button" id="gridaBtnBatal" style="padding:8px 14px;border:1px solid #ced4da;background:#f8f9fa;color:#212529;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;">Batal</button>
+        <button type="submit" style="padding:8px 16px;border:none;background:#198754;color:#ffffff;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;">Simpan Produk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  const KEY_DAFTAR = "grida_daftar_produk_v1";
+  let modeHapus = false;
+
+  const grid = document.querySelector(".grid-3");
+  const bar = document.getElementById("grida-manage-bar");
+  if (!grid || !bar) return;
+
+  // Letakkan bar tombol tepat di atas grid produk
+  grid.parentNode.insertBefore(bar, grid);
+
+  function esc(teks) {
+    return String(teks || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function ambilProdukAwalDariHTML() {
+    const kartuList = Array.from(grid.querySelectorAll(".product-card"));
+    return kartuList.map((kartu, idx) => {
+      const img = kartu.querySelector("img");
+      const h4 = kartu.querySelector("h4");
+      const price = kartu.querySelector(".price");
+      const p = kartu.querySelector("p");
+      const link = kartu.querySelector("a.btn-shopee-link");
+
+      return {
+        id: "awal-" + (idx + 1),
+        nama: h4 ? h4.innerText.trim() : "Produk " + (idx + 1),
+        harga: price ? price.innerText.trim() : "Rp 0",
+        gambar: img ? img.getAttribute("src") : "",
+        deskripsi: p ? p.innerText.trim() : "",
+        link: link ? link.getAttribute("href") : "#"
+      };
+    });
+  }
+
+  function muatDaftarProduk() {
+    const tersimpan = localStorage.getItem(KEY_DAFTAR);
+    if (tersimpan) {
+      try {
+        const data = JSON.parse(tersimpan);
+        if (Array.isArray(data)) return data;
+      } catch (err) {}
+    }
+    const awal = ambilProdukAwalDariHTML();
+    localStorage.setItem(KEY_DAFTAR, JSON.stringify(awal));
+    return awal;
+  }
+
+  function simpanDaftarProduk(daftar) {
+    localStorage.setItem(KEY_DAFTAR, JSON.stringify(daftar));
+  }
+
+  function gambarKartu(daftar) {
+    grid.innerHTML = "";
+
+    daftar.forEach((item, idx) => {
+      const noUrut = idx + 1;
+      const kartu = document.createElement("div");
+      kartu.className = "product-card";
+      kartu.style.position = "relative";
+
+      const urlShopee = item.link && item.link.trim() !== "" ? item.link.trim() : "#";
+
+      kartu.innerHTML = `
+        <button type="button" data-hapus-id="${esc(item.id)}"
+          style="display:${modeHapus ? "inline-flex" : "none"};align-items:center;gap:5px;position:absolute;top:10px;right:10px;z-index:20;background:#dc3545;color:#ffffff;border:none;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.25);">
+          <i class="fa-solid fa-trash"></i> Hapus
+        </button>
+        <div>
+          <img src="${esc(item.gambar)}" alt="${esc(item.nama)}">
+          <div class="p-body">
+            <h4 id="prod${noUrut}_name">${esc(item.nama)}</h4>
+            <span class="price" id="prod${noUrut}_price">${esc(item.harga)}</span>
+            <p id="prod${noUrut}_desc">${esc(item.deskripsi)}</p>
+          </div>
+        </div>
+        <a id="prod${noUrut}_link" href="${esc(urlShopee)}" target="_blank" class="btn-shopee-link">
+          <i class="fa-solid fa-cart-shopping"></i> Beli di Shopee
+        </a>
+      `;
+
+      grid.appendChild(kartu);
+    });
+
+    // Jaga kompatibilitas jika ada perubahan p1..p3 dari script lama
+    ["1", "2", "3"].forEach((no) => {
+      const idx = parseInt(no, 10) - 1;
+      if (!daftar[idx]) return;
+      const nameVal = localStorage.getItem(`p${no}_name`);
+      const priceVal = localStorage.getItem(`p${no}_price`);
+      const descVal = localStorage.getItem(`p${no}_desc`);
+      const linkVal = localStorage.getItem(`p${no}_link`);
+
+      if (nameVal && document.getElementById(`prod${no}_name`)) {
+        document.getElementById(`prod${no}_name`).innerText = nameVal;
+      }
+      if (priceVal && document.getElementById(`prod${no}_price`)) {
+        document.getElementById(`prod${no}_price`).innerText = priceVal;
+      }
+      if (descVal && document.getElementById(`prod${no}_desc`)) {
+        document.getElementById(`prod${no}_desc`).innerText = descVal;
+      }
+      if (linkVal && document.getElementById(`prod${no}_link`)) {
+        document.getElementById(`prod${no}_link`).href = linkVal;
+      }
+    });
+  }
+
+  let daftarProduk = muatDaftarProduk();
+  gambarKartu(daftarProduk);
+
+  const modal = document.getElementById("gridaModalTambah");
+  const form = document.getElementById("gridaFormTambah");
+  const btnTambah = document.getElementById("gridaBtnTambah");
+  const btnTutup = document.getElementById("gridaBtnTutup");
+  const btnBatal = document.getElementById("gridaBtnBatal");
+  const btnKelola = document.getElementById("gridaBtnKelola");
+
+  function bukaModal() {
+    modal.style.display = "flex";
+    document.getElementById("gridaInputNama").focus();
+  }
+
+  function tutupModal() {
+    modal.style.display = "none";
+    form.reset();
+  }
+
+  btnTambah.addEventListener("click", bukaModal);
+  btnTutup.addEventListener("click", tutupModal);
+  btnBatal.addEventListener("click", tutupModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) tutupModal();
+  });
+
+  btnKelola.addEventListener("click", () => {
+    modeHapus = !modeHapus;
+    btnKelola.innerHTML = modeHapus
+      ? '<i class="fa-solid fa-check"></i> Selesai Hapus'
+      : '<i class="fa-solid fa-trash-can"></i> Mode Hapus Produk';
+    btnKelola.style.background = modeHapus ? "#dc3545" : "#ffffff";
+    btnKelola.style.color = modeHapus ? "#ffffff" : "#212529";
+    btnKelola.style.borderColor = modeHapus ? "#dc3545" : "#cbd5e1";
+    gambarKartu(daftarProduk);
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nama = document.getElementById("gridaInputNama").value.trim();
+    const harga = document.getElementById("gridaInputHarga").value.trim();
+    const gambar = document.getElementById("gridaInputGambar").value.trim();
+    const link = document.getElementById("gridaInputLink").value.trim();
+    const deskripsi = document.getElementById("gridaInputDesc").value.trim();
+
+    if (!nama || !harga || !gambar) return;
+
+    daftarProduk.push({
+      id: "prod-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      nama,
+      harga,
+      gambar,
+      link,
+      deskripsi
+    });
+
+    simpanDaftarProduk(daftarProduk);
+    gambarKartu(daftarProduk);
+    tutupModal();
+  });
+
+  grid.addEventListener("click", (e) => {
+    const tombolHapus = e.target.closest("[data-hapus-id]");
+    if (!tombolHapus) return;
+
+    const idTarget = tombolHapus.getAttribute("data-hapus-id");
+    const produk = daftarProduk.find((p) => p.id === idTarget);
+    const yakin = confirm(`Yakin ingin menghapus produk "${produk ? produk.nama : "ini"}"?`);
+    if (!yakin) return;
+
+    daftarProduk = daftarProduk.filter((p) => p.id !== idTarget);
+    simpanDaftarProduk(daftarProduk);
+    gambarKartu(daftarProduk);
+  });
+})();
+</script>
+</html>
